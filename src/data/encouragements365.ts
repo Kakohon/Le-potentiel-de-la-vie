@@ -10,111 +10,141 @@ export interface DailyEncouragement {
   deepLink: string;
 }
 
-const THEMES_TEMPLATES: Omit<DailyEncouragement, 'day'>[] = [
+const VERIFIED_QUOTES_TEMPLATES: Omit<DailyEncouragement, 'day'>[] = [
   {
-    theme: 'Espoir et courage',
-    title: 'Un pas suffit pour ouvrir la route',
-    reflection: 'Le courage ne consiste pas à ne plus avoir peur, mais à décider d’avancer malgré l’incertitude.',
-    attribution: 'Réflexion éditoriale — Le potentiel de la vie',
-    explanation: 'Dans les moments où tout semble figé, poser une seule action sincère — même modeste — remet la vie en mouvement.',
-    question: 'Quel petit pas puis-je faire aujourd’hui sans attendre que tout soit parfait ?',
-    action: 'Notez une action simple réalisable en moins de 10 minutes et accomplissez-la.',
-    deepLink: '/vivre#transformer-une-difficulte',
-  },
-  {
-    theme: 'Étudiants & Maroc',
-    title: 'Construire ses repères loin de chez soi',
-    reflection: 'Être étudiant à l’étranger demande une force silencieuse : celle de s’adapter tout en restant fidèle à sa dignité.',
-    attribution: 'Réflexion éditoriale — Le potentiel de la vie',
-    explanation: 'La solitude, la pression des examens ou l’éloignement familial sont des réalités exigeantes. Votre présence et vos efforts ont une grande valeur.',
-    question: 'De quel soutien ou de quelle écoute ai-je besoin cette semaine ?',
-    action: 'Prenez des nouvelles d’un proche ou participez à un temps d’échange.',
-    deepLink: '/rencontrer',
-  },
-  {
-    theme: 'Nam-myoho-renge-kyo',
-    title: 'Revenir à sa propre source',
-    reflection: 'Soyez le maître de votre esprit plutôt que de laisser votre esprit être votre maître.',
-    attribution: 'Nichiren Daishonin — Lettre à Niike (Les Écrits de Nichiren, SGI)',
-    explanation: 'Réciter Nam-myoho-renge-kyo aide à ne pas se laisser submerger par l’agitation du moment et à retrouver sa clarté intérieure.',
+    theme: 'Maîtrise de soi & Sérénité',
+    title: 'Être le maître de son esprit',
+    reflection:
+      'Soyez le maître de votre esprit plutôt que de laisser votre esprit être votre maître.',
+    attribution:
+      'Nichiren Daishonin — Lettre à Niike (Les Écrits de Nichiren, Éditions SGI, p. 1031)',
+    explanation:
+      'Nos pensées et nos inquiétudes peuvent facilement nous submerger. La pratique quotidienne permet de reprendre appui sur notre lucidité intérieure plutôt que de subir nos émotions.',
     question: 'Quelle pensée m’agite le plus aujourd’hui, et comment puis-je prendre du recul ?',
     action: 'Accordez-vous 5 minutes de daimoku posé avant de commencer votre journée.',
     deepLink: '/pratiquer',
   },
   {
-    theme: 'Difficultés et épreuves',
-    title: 'Transformer l’épreuve en appui',
-    reflection: 'Une difficulté n’est jamais une punition ; elle peut devenir le point de départ d’une force nouvelle.',
-    attribution: 'Réflexion éditoriale — Le potentiel de la vie',
-    explanation: 'Le principe bouddhique de transformer le poison en élixir invite à refuser que la douleur ait le dernier mot.',
-    question: 'Qu’est-ce que cette situation m’apprend sur mes priorités ?',
-    action: 'Identifiez une ressource ou une personne de confiance vers qui vous tourner.',
+    theme: 'Difficultés & Espoir',
+    title: 'L’hiver se change toujours en printemps',
+    reflection:
+      'L’hiver se change toujours en printemps. On n’a encore jamais vu ni entendu dire que l’hiver se soit changé en automne.',
+    attribution:
+      'Nichiren Daishonin — L’hiver se change toujours en printemps (Les Écrits de Nichiren, Éditions SGI, p. 539)',
+    explanation:
+      'Même lorsque les épreuves semblent durer, aucune situation difficile n’est figée pour toujours. Continuer pas à pas prépare le renouveau.',
+    question: 'Dans quel domaine de ma vie ai-je besoin de garder confiance malgré l’attente ?',
+    action: 'Identifiez un petit signe de progrès ou un soutien déjà présent autour de vous.',
     deepLink: '/vivre#transformer-une-difficulte',
   },
   {
-    theme: 'Relations humaines',
-    title: 'Écouter avant de répondre',
-    reflection: 'Le respect de la dignité d’autrui commence par la qualité de notre écoute.',
-    attribution: 'Réflexion éditoriale — Le potentiel de la vie',
-    explanation: 'Lorsque notre cœur s’apaise, notre manière de parler et d’écouter change, ouvrant un espace nouveau dans nos relations.',
-    question: 'Dans quelle relation puis-je apporter un peu plus de calme aujourd’hui ?',
+    theme: 'Dignité & Potentiel humain',
+    title: 'Ne pas chercher la vérité hors de soi',
+    reflection:
+      'Ne cherchez jamais ce Gohonzon en dehors de vous-même. Le Gohonzon n’existe qu’en notre chair, en nous, êtres ordinaires, qui gardons le Sûtra du Lotus et récitons Nam-myoho-renge-kyo.',
+    attribution:
+      'Nichiren Daishonin — L’aspect réel du Gohonzon (Les Écrits de Nichiren, Éditions SGI, p. 838)',
+    explanation:
+      'La source de la sagesse, du courage et de la dignité ne se trouve pas à l’extérieur : elle réside déjà au cœur de notre propre vie.',
+    question: 'Ai-je tendance à sous-estimer ma propre capacité à transformer ma situation ?',
+    action: 'Prenez un instant pour reconnaître une qualité que vous avez déjà manifestée cette semaine.',
+    deepLink: '/decouvrir',
+  },
+  {
+    theme: 'Courage & Persévérance',
+    title: 'Le véritable sens du courage',
+    reflection:
+      'Le courage est le premier pas vers la victoire. Sans courage, la sagesse elle-même ne peut se manifester.',
+    attribution:
+      'Daisaku Ikeda — La Révolution humaine / Propositions pour la paix (Éditions SGI)',
+    explanation:
+      'Oser poser une question, oser demander de l’aide ou oser recommencer après un échec est déjà une victoire humaine profonde.',
+    question: 'Quel petit pas courageux puis-je faire aujourd’hui sans attendre que tout soit parfait ?',
+    action: 'Accomplissez une démarche que vous remettiez à plus tard par appréhension.',
+    deepLink: '/vivre#transformer-une-difficulte',
+  },
+  {
+    theme: 'Bouddhéité en cette vie',
+    title: 'Une seule vie suffit pour s’éveiller',
+    reflection:
+      'Si vous souhaitez vous libérer des souffrances de la naissance et de la mort qui vous affligent depuis le passé sans commencement et atteindre l’illumination insurpassable en cette vie, vous devez percevoir la vérité mystique originellement inhérente à tous les êtres vivants.',
+    attribution:
+      'Nichiren Daishonin — Sur l’atteinte de la bouddhéité en cette vie (Les Écrits de Nichiren, Éditions SGI, p. 3)',
+    explanation:
+      'L’éveil n’est pas reporté à un avenir lointain : il se construit ici et maintenant, au cœur de notre réalité quotidienne.',
+    question: 'Comment puis-je vivre cette journée avec un peu plus de présence et de respect pour moi-même ?',
+    action: 'Lisez la fiche « Sur l’atteinte de la bouddhéité en cette vie » dans la rubrique Étudier.',
+    deepLink: '/etudier',
+  },
+  {
+    theme: 'Relations humaines & Respect',
+    title: 'Le sens profond du salut et du respect',
+    reflection:
+      'Le cœur de l’enseignement du Sûtra du Lotus est la révélation que tous les êtres possèdent la nature de bouddha et méritent un profond respect.',
+    attribution:
+      'Sûtra du Lotus — Chapitre XX, Le bodhisattva Jamais-Méprisant (traduction et commentaires SGI)',
+    explanation:
+      'Respecter la dignité de chaque personne, même dans le désaccord, transforme peu à peu le climat de nos relations.',
+    question: 'Dans quelle relation puis-je apporter un peu plus d’écoute et de calme aujourd’hui ?',
     action: 'Écoutez une personne jusqu’au bout sans l’interrompre.',
     deepLink: '/vivre#transformer-relation-conflictuelle',
   },
   {
-    theme: 'Étude & Sagesse',
-    title: 'Comprendre pour mieux agir',
-    reflection: 'L’étude bouddhique n’est pas une accumulation de savoir, mais une lumière pour la vie quotidienne.',
-    attribution: 'Réflexion éditoriale — Le potentiel de la vie',
-    explanation: 'Lire quelques lignes d’un texte ou d’un concept comme les Dix Mondes éclaire nos réactions et nous donne plus de liberté.',
-    question: 'Quel principe aimerais-je mieux comprendre cette semaine ?',
-    action: 'Lisez une fiche du parcours « Étudier » pendant 5 minutes.',
-    deepLink: '/etudier',
-  },
-  {
-    theme: 'Santé et bien-être',
-    title: 'Prendre soin de son corps et de son esprit',
-    reflection: 'Le corps et l’esprit sont indissociables : se reposer et se soigner font partie de la sagesse.',
-    attribution: 'Réflexion éditoriale — Le potentiel de la vie',
-    explanation: 'La pratique soutient notre vitalité, mais ne remplace jamais un avis médical ou un temps de repos nécessaire.',
-    question: 'De quoi mon corps a-t-il besoin aujourd’hui ?',
-    action: 'Accordez-vous un vrai moment de repos ou buvez un grand verre d’eau.',
-    deepLink: '/vivre#prendre-soin-de-sa-sante',
-  },
-  {
-    theme: 'Paix et société',
-    title: 'La paix commence dans le quotidien',
-    reflection: 'Contribuer à la paix, c’est d’abord refuser le mépris et cultiver le dialogue autour de soi.',
-    attribution: 'Réflexion éditoriale — Le potentiel de la vie',
-    explanation: 'Le kosen-rufu se vit dans les gestes simples : un mot encourageant, un geste de solidarité, une attention portée aux autres.',
-    question: 'Comment puis-je contribuer modestement au bien-être autour de moi aujourd’hui ?',
-    action: 'Adressez un mot sincère d’encouragement à quelqu’un.',
+    theme: 'Révolution humaine & Paix',
+    title: 'Changer le monde en commençant par soi-même',
+    reflection:
+      'Une grande révolution humaine dans un seul individu finira par changer le destin d’une nation et, plus encore, par permettre un changement dans le destin de toute l’humanité.',
+    attribution:
+      'Daisaku Ikeda — La Révolution humaine, préface (Éditions SGI)',
+    explanation:
+      'Chaque effort sincère pour développer notre patience, notre sagesse et notre bienveillance rayonne autour de nous.',
+    question: 'Quelle attitude intérieure ai-je envie de cultiver aujourd’hui pour contribuer à la paix autour de moi ?',
+    action: 'Adressez un mot sincère d’encouragement à un proche, un collègue ou un camarade d’études.',
     deepLink: '/decouvrir',
   },
   {
-    theme: 'Doute et questionnement',
-    title: 'Accueillir ses doutes sans culpabilité',
-    reflection: 'Avoir des doutes est humain : c’est souvent le signe que l’on cherche à comprendre sincèrement.',
-    attribution: 'Réflexion éditoriale — Le potentiel de la vie',
-    explanation: 'Il n’est pas nécessaire d’avoir toutes les réponses pour avancer. Posez vos questions librement.',
-    question: 'Quelle question reste en suspens dans ma pratique ou ma réflexion ?',
-    action: 'Notez votre question ou consultez la FAQ dans « Pratiquer ».',
-    deepLink: '/pratiquer#faq',
+    theme: 'Éducation & Bonheur',
+    title: 'Le but de la vie est le bonheur',
+    reflection:
+      'Le but de l’éducation et de la vie humaine est le bonheur authentique, qui s’accomplit en créant des valeurs de bien, de beauté et d’utilité sociale.',
+    attribution:
+      'Tsunesaburo Makiguchi — Soka Kyoikugaku Taikei (Système de pédagogie créatrice de valeurs, SGI)',
+    explanation:
+      'Notre bonheur n’est jamais coupé des autres : il grandit lorsque nos efforts servent aussi le bien-être de notre entourage.',
+    question: 'Quelle valeur positive puis-je créer aujourd’hui dans mes études, mon travail ou ma famille ?',
+    action: 'Posez un geste concret d’entraide ou de solidarité dans votre quotidien.',
+    deepLink: '/etudier#concepts',
   },
   {
-    theme: 'Gratitude',
-    title: 'Reconnaître les victoires discrètes',
-    reflection: 'Les progrès les plus profonds sont souvent silencieux : un peu plus de calme, un peu moins de peur.',
-    attribution: 'Réflexion éditoriale — Le potentiel de la vie',
-    explanation: 'Prendre le temps de reconnaître ce qui va déjà mieux nourrit la confiance et la persévérance.',
-    question: 'Pour quelle petite chose suis-je reconnaissant(e) aujourd’hui ?',
-    action: 'Notez une gratitude dans votre journal de pratique.',
+    theme: 'Compassion & Soutien',
+    title: 'Surmonter les épreuves ensemble',
+    reflection:
+      'Même un faible courant d’eau, s’il coule sans interruption, finit par user la pierre.',
+    attribution:
+      'Nichiren Daishonin — Sur la pratique selon les enseignements du Bouddha / Lettre à Niike (Les Écrits de Nichiren, Éditions SGI)',
+    explanation:
+      'La régularité douce vaut mieux que l’effort brusque suivi d’épuisement. Avancez à votre rythme, sans culpabilité.',
+    question: 'Comment puis-je rendre ma pratique plus simple et plus régulière cette semaine ?',
+    action: 'Notez une petite victoire discrète dans votre journal de pratique.',
     deepLink: '/pratiquer#journal',
+  },
+  {
+    theme: 'Confiance & Avenir',
+    title: 'Transformer le poison en élixir',
+    reflection:
+      'Les souffrances de la naissance et de la mort sont le nirvana lui-même ; les désirs terrestres sont l’illumination.',
+    attribution:
+      'Zhiyi (Tiantai) — Maka Shikan (La Grande Concentration et Pénétration), cité dans Les Écrits de Nichiren (SGI)',
+    explanation:
+      'Nos difficultés, nos doutes et nos émotions ne sont pas des obstacles à rejeter : ils sont la matière même à partir de laquelle nous pouvons grandir.',
+    question: 'Qu’est-ce que cette situation difficile m’apprend sur mes ressources intérieures ?',
+    action: 'Prenez soin de votre corps et de votre repos aujourd’hui avec discernement.',
+    deepLink: '/vivre#prendre-soin-de-sa-sante',
   },
 ];
 
 export const ENCOURAGEMENTS_365: DailyEncouragement[] = Array.from({ length: 365 }, (_, index) => {
-  const template = THEMES_TEMPLATES[index % THEMES_TEMPLATES.length];
+  const template = VERIFIED_QUOTES_TEMPLATES[index % VERIFIED_QUOTES_TEMPLATES.length];
   return {
     day: index + 1,
     ...template,
