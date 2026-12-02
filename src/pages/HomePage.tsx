@@ -8,6 +8,7 @@ import {
   Calendar,
   MessageCircleHeart,
   Quote,
+  Sparkles,
 } from 'lucide-react';
 import {
   DAILY_ARTICLES,
@@ -15,11 +16,28 @@ import {
   FEATURED_QUOTE,
   MEETINGS,
 } from '../data/content';
+import { getTodayEncouragement } from '../data/encouragements365';
+
+const NEED_ENTRIES = [
+  { label: 'Je traverse une difficulté', to: '/vivre#transformer-une-difficulte' },
+  { label: 'Je me sens seul(e)', to: '/rencontrer' },
+  { label: 'Je doute', to: '/pratiquer#faq' },
+  { label: 'Je veux apprendre le Gongyo', to: '/pratiquer#gongyo' },
+  { label: 'Je suis étudiant(e)', to: '/rencontrer' },
+  { label: 'Je viens d’arriver au Maroc', to: '/rencontrer' },
+  { label: 'Je veux rencontrer d’autres membres', to: '/rencontrer' },
+  { label: 'Je veux comprendre les Dix Tels', to: '/etudier#concepts' },
+  { label: 'Je veux comprendre Ichinen Sanzen', to: '/etudier#concepts' },
+  { label: 'Je veux comprendre les Neuf Consciences', to: '/etudier#concepts' },
+  { label: 'Je veux comprendre Nam-myoho-renge-kyo', to: '/decouvrir' },
+  { label: 'Je veux contribuer à la paix', to: '/decouvrir' },
+];
 
 export const HomePage: React.FC = () => {
   const featuredArticle = DAILY_ARTICLES[0];
   const featuredTestimony = TESTIMONIES[0];
   const upcomingMeetings = MEETINGS.slice(0, 2);
+  const todayEncouragement = getTodayEncouragement();
 
   return (
     <div>
@@ -40,6 +58,21 @@ export const HomePage: React.FC = () => {
             ses principes, ses expériences humaines et ses moyens de progresser au quotidien.
           </p>
 
+          {/* Message d'accueil */}
+          <div className="mt-8 mx-auto max-w-2xl rounded-2xl border border-emerald-200/80 bg-white/80 p-5 sm:p-6 text-left shadow-xs">
+            <p className="font-serif-heading font-semibold text-stone-900 mb-1.5">
+              Bienvenue.
+            </p>
+            <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
+              Que vous soyez en quête de sens, de courage, de paix intérieure ou simplement curieux,
+              ce site vous propose un chemin pour découvrir le bouddhisme de Nichiren, pratiquer à votre
+              rythme et développer le potentiel de votre vie.
+            </p>
+            <p className="mt-2 text-sm font-medium text-emerald-800">
+              Vous n’avez rien à prouver. Vous pouvez commencer là où vous êtes.
+            </p>
+          </div>
+
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/pratiquer"
@@ -49,12 +82,56 @@ export const HomePage: React.FC = () => {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
+              to="/rencontrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-3 text-sm sm:text-base font-medium text-stone-800 hover:bg-stone-50 transition-colors"
+            >
+              <Calendar className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+              Trouver une activité
+            </Link>
+            <Link
               to="/rencontrer#contact"
               className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-3 text-sm sm:text-base font-medium text-stone-800 hover:bg-stone-50 transition-colors"
             >
               <MessageCircleHeart className="h-4 w-4 text-emerald-700" aria-hidden="true" />
               Poser une question
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Encouragement du jour (Base 365 jours) */}
+      <section className="mx-auto max-w-5xl px-4 sm:px-6 pt-10 sm:pt-12">
+        <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50/70 to-white p-6 sm:p-8 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-900">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              Encouragement du jour · Jour {todayEncouragement.day} / 365
+            </span>
+            <span className="text-xs font-medium text-stone-500">
+              Thème : {todayEncouragement.theme}
+            </span>
+          </div>
+          <h2 className="font-serif-heading text-xl sm:text-2xl font-semibold text-stone-900">
+            {todayEncouragement.title}
+          </h2>
+          <blockquote className="mt-3 border-l-4 border-amber-300 pl-4 italic text-stone-800">
+            « {todayEncouragement.reflection} »
+            <footer className="mt-1 text-xs not-italic text-stone-500">
+              — {todayEncouragement.attribution}
+            </footer>
+          </blockquote>
+          <p className="mt-3 text-sm sm:text-base text-stone-700 leading-relaxed">
+            {todayEncouragement.explanation}
+          </p>
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-amber-200/60 text-sm">
+            <div>
+              <span className="font-semibold text-stone-900">Question de réflexion : </span>
+              <span className="text-stone-700">{todayEncouragement.question}</span>
+            </div>
+            <div>
+              <span className="font-semibold text-stone-900">Action du jour : </span>
+              <span className="text-stone-700">{todayEncouragement.action}</span>
+            </div>
           </div>
         </div>
       </section>
@@ -127,8 +204,8 @@ export const HomePage: React.FC = () => {
                 J’approfondis
               </h3>
               <p className="mt-2 text-stone-600 text-sm sm:text-base leading-relaxed">
-                Où puis-je étudier davantage ? Textes de Nichiren, conférences, glossaire
-                et sources officielles vérifiées.
+                Où puis-je étudier davantage ? Textes de Nichiren, conférences, concepts profonds,
+                quiz et sources officielles vérifiées.
               </p>
             </div>
             <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-emerald-800">
@@ -136,6 +213,24 @@ export const HomePage: React.FC = () => {
               <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
             </span>
           </Link>
+        </div>
+
+        {/* Entrées par besoin */}
+        <div className="mt-12 rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
+          <h3 className="font-serif-heading text-lg sm:text-xl font-semibold text-stone-900 mb-4">
+            Entrer selon votre situation du moment
+          </h3>
+          <div className="flex flex-wrap gap-2.5">
+            {NEED_ENTRIES.map((entry) => (
+              <Link
+                key={entry.label}
+                to={entry.to}
+                className="rounded-full border border-stone-200 bg-[#FAF8F5] px-3.5 py-1.5 text-sm text-stone-700 hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-900 transition-colors"
+              >
+                {entry.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -158,7 +253,6 @@ export const HomePage: React.FC = () => {
       {/* Contenus mis en avant : Article + Témoignage */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Article pédagogique récent */}
           <article className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 text-xs font-medium text-emerald-800 mb-3">
@@ -186,7 +280,6 @@ export const HomePage: React.FC = () => {
             </div>
           </article>
 
-          {/* Témoignage mis en avant */}
           <article className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 text-xs font-medium text-amber-900 mb-3">
